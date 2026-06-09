@@ -1,0 +1,20 @@
+<mat-toolbar color="primary" style="gap: 8px">
+  <span style="font-weight: 700; font-size: 1.2rem; letter-spacing: 1px">UCHK</span>
+  <span style="font-size: 0.9rem; opacity: 0.85">Université Cheikh Hamidou Kane</span>
+  <span style="flex: 1"></span>
+
+  @if (user) {
+    <span style="font-size: 0.9rem; margin-right: 4px">{{ user.prenom }} {{ user.nom }}</span>
+    <mat-chip-set>
+      <mat-chip style="font-size: 0.75rem">{{ user.role }}</mat-chip>
+    </mat-chip-set>
+  }
+
+  <button mat-icon-button aria-label="Notifications">
+    <mat-icon>notifications</mat-icon>
+  </button>
+
+  <button mat-icon-button aria-label="Déconnexion" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>

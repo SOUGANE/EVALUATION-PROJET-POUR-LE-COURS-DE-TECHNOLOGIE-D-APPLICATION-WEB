@@ -1,0 +1,24 @@
+<div class="page-container">
+  <app-header></app-header>
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+      @if (formation()) {
+        <h2>{{ formation()!.intitule }}</h2>
+        <p>Niveau : {{ formation()!.niveau }} | Type : {{ formation()!.type }}</p>
+      }
+      <mat-tab-group>
+        <mat-tab label="Cours">
+          <div style="padding:16px">
+            <app-data-table [columns]="coursCols" [data]="$any(cours())"></app-data-table>
+          </div>
+        </mat-tab>
+        <mat-tab label="Évaluations">
+          <div style="padding:16px">
+            <app-data-table [columns]="evalCols" [data]="$any(evaluations())"></app-data-table>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </div>
+</div>

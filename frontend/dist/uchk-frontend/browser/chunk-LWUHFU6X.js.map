@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/etudiant/etudiant.routes.ts"],
+  "sourcesContent": ["import { Routes } from '@angular/router';\n\nexport const ETUDIANT_ROUTES: Routes = [\n  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },\n  {\n    path: 'dashboard',\n    loadComponent: () =>\n      import('./dashboard/etudiant-dashboard.component').then(m => m.EtudiantDashboardComponent)\n  },\n  {\n    path: 'notes',\n    loadComponent: () =>\n      import('./notes/etudiant-notes.component').then(m => m.EtudiantNotesComponent)\n  },\n  {\n    path: 'stages',\n    loadComponent: () =>\n      import('./stages/etudiant-stages.component').then(m => m.EtudiantStagesComponent)\n  },\n  {\n    path: 'cours',\n    loadComponent: () =>\n      import('./cours/etudiant-cours.component').then(m => m.EtudiantCoursComponent)\n  }\n];\n"],
+  "mappings": ";;;AAEO,IAAM,kBAA0B;EACrC,EAAE,MAAM,IAAI,YAAY,aAAa,WAAW,OAAM;EACtD;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAA0C,EAAE,KAAK,OAAK,EAAE,0BAA0B;;EAE7F;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAkC,EAAE,KAAK,OAAK,EAAE,sBAAsB;;EAEjF;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAoC,EAAE,KAAK,OAAK,EAAE,uBAAuB;;EAEpF;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAkC,EAAE,KAAK,OAAK,EAAE,sBAAsB;;;",
+  "names": []
+}

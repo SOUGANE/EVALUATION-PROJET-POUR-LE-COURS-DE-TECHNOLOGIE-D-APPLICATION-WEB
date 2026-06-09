@@ -1,0 +1,161 @@
+<div class="page-container">
+  <app-header></app-header>
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+
+    <div class="content-area" style="background:#f4f6f9;min-height:calc(100vh - 64px)">
+
+      <!-- En-tête -->
+      <div style="background:#fff;border-bottom:1px solid #e0e0e0;padding:20px 28px 16px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+          <mat-icon style="color:#1976d2;font-size:28px;width:28px;height:28px">calendar_month</mat-icon>
+          <h2 style="margin:0;font-size:22px;font-weight:700;color:#1a1a2e">Emploi du temps</h2>
+        </div>
+        <p style="margin:0;color:#666;font-size:14px">Cours de votre formation</p>
+      </div>
+
+      <div style="padding:24px 28px">
+
+        @if (erreur()) {
+          <div style="background:#fdecea;border-left:4px solid #e53935;border-radius:4px;
+                      padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:10px;color:#c62828">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{ erreur() }}</span>
+          </div>
+        }
+
+        @if (loading()) {
+          <div style="display:flex;flex-direction:column;align-items:center;padding:80px;gap:16px">
+            <mat-spinner diameter="44"></mat-spinner>
+            <span style="color:#888">Chargement des cours…</span>
+          </div>
+
+        } @else if (allCours().length === 0 && !erreur()) {
+          <div style="background:#fff;border-radius:12px;padding:64px;text-align:center;color:#888">
+            <mat-icon style="font-size:56px;width:56px;height:56px;color:#bdbdbd;display:block;margin:0 auto 16px">
+              event_busy
+            </mat-icon>
+            <p style="font-size:16px;margin:0">Aucun cours trouvé pour votre formation.</p>
+          </div>
+
+        } @else {
+
+          <!-- Filtres par type -->
+          @if (typesDisponibles().length > 1) {
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+              <button
+                [style.background]="filtre() === 'TOUS' ? '#1976d2' : '#fff'"
+                [style.color]="filtre() === 'TOUS' ? '#fff' : '#555'"
+                [style.border]="filtre() === 'TOUS' ? '2px solid #1976d2' : '2px solid #ddd'"
+                (click)="filtre.set('TOUS')"
+                style="padding:6px 18px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s">
+                Tous ({{ allCours().length }})
+              </button>
+              @for (type of typesDisponibles(); track type) {
+                <button
+                  [style.background]="filtre() === type ? meta(type).color : '#fff'"
+                  [style.color]="filtre() === type ? '#fff' : meta(type).color"
+                  [style.border]="'2px solid ' + meta(type).color"
+                  (click)="filtre.set(type)"
+                  style="padding:6px 18px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s">
+                  {{ meta(type).label }}
+                </button>
+              }
+            </div>
+          }
+
+          <!-- Cours groupés par jour -->
+          @if (groupesParJour().length === 0) {
+            <div style="background:#fff;border-radius:12px;padding:32px;text-align:center;color:#888">
+              Aucun cours pour ce filtre.
+            </div>
+          }
+
+          @for (groupe of groupesParJour(); track groupe.jour) {
+            <!-- Titre du jour -->
+            <div style="display:flex;align-items:center;gap:10px;margin:24px 0 12px">
+              <div style="width:4px;height:20px;background:#1976d2;border-radius:2px"></div>
+              <span style="font-size:13px;font-weight:700;text-transform:uppercase;
+                           letter-spacing:.8px;color:#555">{{ groupe.jour }}</span>
+              <div style="flex:1;height:1px;background:#e0e0e0"></div>
+              <span style="font-size:12px;color:#aaa">{{ groupe.cours.length }} cours</span>
+            </div>
+
+            <!-- Cards du jour -->
+            <div style="display:flex;flex-direction:column;gap:10px">
+              @for (c of groupe.cours; track c.id) {
+                <div style="background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);
+                            display:flex;overflow:hidden;transition:box-shadow .2s"
+                     onmouseenter="this.style.boxShadow='0 4px 16px rgba(0,0,0,.13)'"
+                     onmouseleave="this.style.boxShadow='0 1px 4px rgba(0,0,0,.08)'">
+
+                  <!-- Bande colorée gauche + heure -->
+                  <div [style.background]="meta(c.type).color"
+                       style="min-width:72px;display:flex;flex-direction:column;
+                              align-items:center;justify-content:center;padding:12px 8px;color:#fff">
+                    @if (formatHeure(c.dateHeure)) {
+                      <span style="font-size:17px;font-weight:700;line-height:1">{{ formatHeure(c.dateHeure) }}</span>
+                      <span style="font-size:10px;margin-top:2px;opacity:.85">Heure</span>
+                    } @else {
+                      <mat-icon style="font-size:22px;width:22px;height:22px;opacity:.9">schedule</mat-icon>
+                      <span style="font-size:10px;margin-top:4px;opacity:.8">N/A</span>
+                    }
+                  </div>
+
+                  <!-- Contenu -->
+                  <div style="flex:1;padding:14px 18px">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+                      <div style="flex:1;min-width:0">
+                        <div style="font-size:16px;font-weight:700;color:#1a1a2e;
+                                    white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                          {{ c.intitule }}
+                        </div>
+                        @if (c.matiere) {
+                          <div style="font-size:13px;color:#777;margin-top:2px">{{ c.matiere }}</div>
+                        }
+                        <!-- Méta-données -->
+                        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px">
+                          @if (c.salle) {
+                            <span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#555">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                   fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                              </svg>
+                              {{ c.salle }}
+                            </span>
+                          }
+                          @if (c.volumeHoraire) {
+                            <span style="display:flex;align-items:center;gap:4px;font-size:13px;color:#555">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                   fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                              </svg>
+                              {{ c.volumeHoraire }}h de volume horaire
+                            </span>
+                          }
+                        </div>
+                      </div>
+
+                      <!-- Badge type -->
+                      @if (c.type) {
+                        <span [style.background]="meta(c.type).bg"
+                              [style.color]="meta(c.type).color"
+                              style="font-size:12px;font-weight:700;padding:4px 12px;
+                                     border-radius:20px;white-space:nowrap;flex-shrink:0;
+                                     letter-spacing:.3px">
+                          {{ meta(c.type).label }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</div>

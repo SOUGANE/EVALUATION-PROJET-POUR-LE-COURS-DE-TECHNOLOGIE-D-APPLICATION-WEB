@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;dbbde8a355071c3066fc50670c2f31651a59bbea69a3693afbee22cc57d5d1db;C:/Users/Administrateur/uchk-app/frontend/src/app/features/etudiant/stages/etudiant-stages.component.ts"],
+  "sourcesContent": ["\n      .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }\n      .detail-item { display: flex; flex-direction: column; gap: 2px; }\n      .detail-item.full { grid-column: 1 / -1; }\n      .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .5px; }\n      .value { font-size: 15px; color: #222; }\n    "],
+  "mappings": ";AACM,CAAC;AAAc,WAAS;AAAM,yBAAuB,IAAI;AAAK,OAAK,KAAK;AAAM;AAC9E,CAAC;AAAc,WAAS;AAAM,kBAAgB;AAAQ,OAAK;AAAK;AAChE,CADC,WACW,CAAC;AAAO,eAAa,EAAE,EAAE;AAAI;AACzC,CAAC;AAAQ,aAAW;AAAM,SAAO;AAAM,kBAAgB;AAAW,kBAAgB;AAAM;AACxF,CAAC;AAAQ,aAAW;AAAM,SAAO;AAAM;",
+  "names": []
+}

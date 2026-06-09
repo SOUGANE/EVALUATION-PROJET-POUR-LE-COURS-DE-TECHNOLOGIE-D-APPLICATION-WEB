@@ -1,0 +1,18 @@
+<div class="page-container">
+  <app-header></app-header>
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+      <h2>Mes cours</h2>
+      <mat-card>
+        <mat-card-content>
+          <app-data-table
+            [columns]="columns"
+            [data]="$any(cours())"
+            [loading]="loading()">
+          </app-data-table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

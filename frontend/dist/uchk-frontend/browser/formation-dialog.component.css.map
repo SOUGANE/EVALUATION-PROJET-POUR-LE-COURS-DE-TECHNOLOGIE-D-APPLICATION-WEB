@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;aa2c3ef3a58f625187ea5f6c47b2d5da40bfa092eaec2b54f8cee0c8b85f861b;C:/Users/Administrateur/uchk-app/frontend/src/app/features/formation/liste/formation-dialog.component.ts"],
+  "sourcesContent": ["\n      mat-dialog-content { display: flex; flex-direction: column; min-width: 520px; }\n      .full { width: 100%; margin-bottom: 8px; }\n      .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px; }\n      .row2 mat-form-field { width: 100%; }\n    "],
+  "mappings": ";AACM;AAAqB,WAAS;AAAM,kBAAgB;AAAQ,aAAW;AAAO;AAC9E,CAAC;AAAO,SAAO;AAAM,iBAAe;AAAK;AACzC,CAAC;AAAO,WAAS;AAAM,yBAAuB,IAAI;AAAK,OAAK;AAAM,iBAAe;AAAK;AACtF,CADC,KACK;AAAiB,SAAO;AAAM;",
+  "names": []
+}

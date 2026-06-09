@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;b530d9836a9ff9fcf28f9a3da38b5c39ec2158ec9da2def824ed323bde78b473;C:/Users/Administrateur/uchk-app/frontend/src/app/features/admin/courrier/admin-courrier-dialog.component.ts"],
+  "sourcesContent": ["\n      .full { width: 100%; margin-bottom: 8px; }\n      mat-dialog-content { display: flex; flex-direction: column; min-width: 480px; }\n    "],
+  "mappings": ";AACM,CAAC;AAAO,SAAO;AAAM,iBAAe;AAAK;AACzC;AAAqB,WAAS;AAAM,kBAAgB;AAAQ,aAAW;AAAO;",
+  "names": []
+}

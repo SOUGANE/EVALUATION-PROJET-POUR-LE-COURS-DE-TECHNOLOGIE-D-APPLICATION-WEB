@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;7cce84adb13cace77b7fc57aac01f2769ad6fbc67afeeb09911568176ab99cfa;C:/Users/Administrateur/uchk-app/frontend/src/app/features/admin/documents/admin-document-dialog.component.ts"],
+  "sourcesContent": ["\n      .full { width: 100%; margin-bottom: 8px; }\n      mat-dialog-content { display: flex; flex-direction: column; min-width: 420px; }\n    "],
+  "mappings": ";AACM,CAAC;AAAO,SAAO;AAAM,iBAAe;AAAK;AACzC;AAAqB,WAAS;AAAM,kBAAgB;AAAQ,aAAW;AAAO;",
+  "names": []
+}

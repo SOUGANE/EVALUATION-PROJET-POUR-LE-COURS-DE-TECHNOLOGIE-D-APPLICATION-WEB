@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;ad2291aa9c5f12f61203d437ab28df3f2e483bf2035d2cd367ba3d35155e2fd2;C:/Users/Administrateur/uchk-app/frontend/src/app/features/admin/courrier/admin-courrier-detail.component.ts"],
+  "sourcesContent": ["\n      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 480px; }\n      .field { display: flex; flex-direction: column; gap: 4px; }\n      .full { grid-column: 1 / -1; }\n      .label { font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; }\n      .chip { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }\n      .arrive { background: #e3f2fd; color: #1565c0; }\n      .depart { background: #fce4ec; color: #c62828; }\n    "],
+  "mappings": ";AACM,CAAC;AAAO,WAAS;AAAM,yBAAuB,IAAI;AAAK,OAAK;AAAM,aAAW;AAAO;AACpF,CAAC;AAAQ,WAAS;AAAM,kBAAgB;AAAQ,OAAK;AAAK;AAC1D,CAAC;AAAO,eAAa,EAAE,EAAE;AAAI;AAC7B,CAAC;AAAQ,aAAW;AAAM,eAAa;AAAK,SAAO;AAAM,kBAAgB;AAAW;AACpF,CAAC;AAAO,WAAS;AAAc,WAAS,IAAI;AAAM,iBAAe;AAAM,aAAW;AAAM,eAAa;AAAK;AAC1G,CAAC;AAAS,cAAY;AAAS,SAAO;AAAS;AAC/C,CAAC;AAAS,cAAY;AAAS,SAAO;AAAS;",
+  "names": []
+}

@@ -1,0 +1,31 @@
+<div class="page-container">
+  <app-header></app-header>
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+      <h2>Mes stages</h2>
+
+      @if (erreur()) {
+        <div style="
+          background: #fdecea; border: 1px solid #f5c6cb;
+          border-radius: 8px; padding: 16px; margin-bottom: 16px;
+          display: flex; align-items: center; gap: 12px; color: #721c24;">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ erreur() }}</span>
+        </div>
+      }
+
+      <mat-card>
+        <mat-card-content>
+          <app-data-table
+            [columns]="columns"
+            [data]="$any(stages())"
+            [loading]="loading()"
+            [actions]="readonlyActions"
+            (viewRow)="onViewStage($event)">
+          </app-data-table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div style="display: flex; flex-direction: column; height: 100vh">
+  <app-header></app-header>
+  <div style="display: flex; flex: 1; overflow: hidden">
+    <app-sidebar></app-sidebar>
+    <div style="flex: 1; padding: 24px; overflow-y: auto">
+
+      @if (loading()) {
+        <div style="display: flex; justify-content: center; padding: 64px">
+          <mat-spinner diameter="48"></mat-spinner>
+        </div>
+      } @else {
+
+        <h2 style="margin: 0 0 24px">Tableau de bord Administration</h2>
+
+        <!-- Ligne 1 : 4 KPI cards -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px">
+
+          <mat-card>
+            <mat-card-header>
+              <mat-icon mat-card-avatar color="primary">school</mat-icon>
+              <mat-card-title>Étudiants actifs</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div style="font-size: 3rem; font-weight: 700; text-align: center; padding: 16px 0">
+                {{ stats()?.nbEtudiants ?? '—' }}
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card>
+            <mat-card-header>
+              <mat-icon mat-card-avatar color="primary">person</mat-icon>
+              <mat-card-title>Formateurs</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div style="font-size: 3rem; font-weight: 700; text-align: center; padding: 16px 0">
+                {{ stats()?.nbFormateurs ?? '—' }}
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card>
+            <mat-card-header>
+              <mat-icon mat-card-avatar color="primary">menu_book</mat-icon>
+              <mat-card-title>Formations actives</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div style="font-size: 3rem; font-weight: 700; text-align: center; padding: 16px 0">
+                {{ stats()?.nbFormations ?? '—' }}
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card>
+            <mat-card-header>
+              <mat-icon mat-card-avatar color="warn">mail</mat-icon>
+              <mat-card-title>Courriers en attente</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div style="font-size: 3rem; font-weight: 700; text-align: center; padding: 16px 0"
+                   [style.color]="(stats()?.nbCourriers ?? 0) > 0 ? '#d32f2f' : 'inherit'">
+                {{ stats()?.nbCourriers ?? '—' }}
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Ligne 2 : 5 derniers courriers -->
+        <mat-card style="margin-bottom: 24px">
+          <mat-card-header>
+            <mat-card-title>5 derniers courriers</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <table mat-table [dataSource]="courriers()" style="width: 100%">
+              <ng-container matColumnDef="dateCourrier">
+                <th mat-header-cell *matHeaderCellDef>Date</th>
+                <td mat-cell *matCellDef="let c">{{ c.dateCourrier | date:'dd/MM/yyyy' }}</td>
+              </ng-container>
+              <ng-container matColumnDef="sens">
+                <th mat-header-cell *matHeaderCellDef>Sens</th>
+                <td mat-cell *matCellDef="let c">{{ c.sens }}</td>
+              </ng-container>
+              <ng-container matColumnDef="objet">
+                <th mat-header-cell *matHeaderCellDef>Objet</th>
+                <td mat-cell *matCellDef="let c">{{ c.objet }}</td>
+              </ng-container>
+              <ng-container matColumnDef="statut">
+                <th mat-header-cell *matHeaderCellDef>Statut</th>
+                <td mat-cell *matCellDef="let c">{{ c.statut ?? '—' }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="courrierCols"></tr>
+              <tr mat-row *matRowDef="let row; columns: courrierCols"></tr>
+              <tr class="mat-row" *matNoDataRow>
+                <td class="mat-cell" colspan="4" style="text-align: center; padding: 16px; color: #888">
+                  Aucun courrier
+                </td>
+              </tr>
+            </table>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Ligne 3 : 3 raccourcis -->
+        <div style="display: flex; gap: 16px; flex-wrap: wrap">
+          <button mat-raised-button color="primary" routerLink="/admin/courrier">
+            <mat-icon>add</mat-icon>
+            Nouveau courrier
+          </button>
+          <button mat-raised-button color="primary" routerLink="/admin/documents">
+            <mat-icon>add</mat-icon>
+            Nouveau document
+          </button>
+          <button mat-raised-button routerLink="/insertion/stats">
+            <mat-icon>bar_chart</mat-icon>
+            Voir statistiques
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

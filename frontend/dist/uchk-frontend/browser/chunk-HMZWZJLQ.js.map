@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/insertion/insertion.routes.ts"],
+  "sourcesContent": ["import { Routes } from '@angular/router';\n\nexport const INSERTION_ROUTES: Routes = [\n  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },\n  {\n    path: 'dashboard',\n    loadComponent: () =>\n      import('./dashboard/insertion-dashboard.component').then(m => m.InsertionDashboardComponent)\n  },\n  {\n    path: 'stages',\n    loadComponent: () =>\n      import('./stages/insertion-stages.component').then(m => m.InsertionStagesComponent)\n  }\n];\n"],
+  "mappings": ";;;AAEO,IAAM,mBAA2B;EACtC,EAAE,MAAM,IAAI,YAAY,aAAa,WAAW,OAAM;EACtD;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAA2C,EAAE,KAAK,OAAK,EAAE,2BAA2B;;EAE/F;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAqC,EAAE,KAAK,OAAK,EAAE,wBAAwB;;;",
+  "names": []
+}

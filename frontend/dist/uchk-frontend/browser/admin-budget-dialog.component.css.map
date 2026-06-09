@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;48728e50c4184c2b8d964333290c1d761a4985b1236af7f775b284447cadfab8;C:/Users/Administrateur/uchk-app/frontend/src/app/features/admin/budget/admin-budget-dialog.component.ts"],
+  "sourcesContent": ["\n      .full { width: 100%; margin-bottom: 8px; }\n      mat-dialog-content { display: flex; flex-direction: column; min-width: 460px; }\n    "],
+  "mappings": ";AACM,CAAC;AAAO,SAAO;AAAM,iBAAe;AAAK;AACzC;AAAqB,WAAS;AAAM,kBAAgB;AAAQ,aAAW;AAAO;",
+  "names": []
+}

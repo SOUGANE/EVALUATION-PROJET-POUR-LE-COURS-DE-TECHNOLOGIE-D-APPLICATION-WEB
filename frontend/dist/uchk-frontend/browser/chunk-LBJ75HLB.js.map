@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/formation/formation.routes.ts"],
+  "sourcesContent": ["import { Routes } from '@angular/router';\n\nexport const FORMATION_ROUTES: Routes = [\n  { path: '', redirectTo: 'liste', pathMatch: 'full' },\n  {\n    path: 'liste',\n    loadComponent: () =>\n      import('./liste/formation-liste.component').then(m => m.FormationListeComponent)\n  },\n  {\n    path: 'detail/:id',\n    loadComponent: () =>\n      import('./detail/formation-detail.component').then(m => m.FormationDetailComponent)\n  }\n];\n"],
+  "mappings": ";;;AAEO,IAAM,mBAA2B;EACtC,EAAE,MAAM,IAAI,YAAY,SAAS,WAAW,OAAM;EAClD;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAmC,EAAE,KAAK,OAAK,EAAE,uBAAuB;;EAEnF;IACE,MAAM;IACN,eAAe,MACb,OAAO,qBAAqC,EAAE,KAAK,OAAK,EAAE,wBAAwB;;;",
+  "names": []
+}

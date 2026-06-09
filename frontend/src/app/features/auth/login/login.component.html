@@ -1,0 +1,45 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>UCHK — Connexion</mat-card-title>
+      <mat-card-subtitle>Université Cheikh Hamidou Kane</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="email@uchk.sn" autocomplete="email">
+          @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+            <mat-error>Email requis</mat-error>
+          }
+          @if (form.get('email')?.hasError('email')) {
+            <mat-error>Format d'email invalide</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe</mat-label>
+          <input matInput type="password" formControlName="motDePasse" placeholder="••••••••" autocomplete="current-password">
+          @if (form.get('motDePasse')?.hasError('required') && form.get('motDePasse')?.touched) {
+            <mat-error>Mot de passe requis</mat-error>
+          }
+          @if (form.get('motDePasse')?.hasError('minlength')) {
+            <mat-error>Minimum 6 caractères</mat-error>
+          }
+        </mat-form-field>
+
+        @if (error) {
+          <div class="error-msg">{{ error }}</div>
+        }
+
+        <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="loading">
+          @if (loading) {
+            <mat-spinner diameter="20" style="display:inline-block;margin-right:8px"></mat-spinner>
+          }
+          <span>{{ loading ? 'Connexion...' : 'Se connecter' }}</span>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

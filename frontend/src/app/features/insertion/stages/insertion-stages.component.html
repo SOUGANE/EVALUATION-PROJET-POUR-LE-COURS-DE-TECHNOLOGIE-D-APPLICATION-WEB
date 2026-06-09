@@ -1,0 +1,29 @@
+<div class="page-container">
+  <app-header></app-header>
+  <div class="main-layout">
+    <app-sidebar></app-sidebar>
+    <div class="content-area">
+      <h2>Stages</h2>
+      <mat-card>
+        <mat-card-content>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+            <mat-form-field appearance="outline">
+              <mat-label>Filtrer par statut</mat-label>
+              <mat-select [(ngModel)]="filtreStatut" (ngModelChange)="load()">
+                <mat-option [value]="undefined">Tous</mat-option>
+                @for (s of statuts; track s) {
+                  <mat-option [value]="s">{{ s }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <app-data-table
+            [columns]="columns"
+            [data]="$any(stages())"
+            [loading]="loading()">
+          </app-data-table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

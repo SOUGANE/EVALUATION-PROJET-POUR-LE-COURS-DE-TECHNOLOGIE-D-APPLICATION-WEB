@@ -1,0 +1,135 @@
+<app-header></app-header>
+<div class="layout">
+  <app-sidebar></app-sidebar>
+
+  <main class="content">
+
+    <div class="page-header">
+      <div>
+        <h1>Gestion des utilisateurs</h1>
+        <p class="subtitle">Comptes et droits d'accès à l'application</p>
+      </div>
+      <button mat-flat-button color="primary" (click)="openCreate()">
+        <mat-icon>person_add</mat-icon> Nouvel utilisateur
+      </button>
+    </div>
+
+    <!-- Recherche -->
+    <mat-card class="filter-card">
+      <mat-card-content>
+        <mat-form-field appearance="outline" style="width: 360px">
+          <mat-label>Rechercher (nom, prénom, email, rôle…)</mat-label>
+          <input matInput [(ngModel)]="recherche" (ngModelChange)="filtrer()" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    @if (loading()) {
+      <div class="spinner-wrap"><mat-spinner diameter="48"></mat-spinner></div>
+    } @else {
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>group</mat-icon>
+            Utilisateurs ({{ utilisateursFiltres().length }})
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+
+          @if (utilisateursFiltres().length === 0) {
+            <p class="empty-state">Aucun utilisateur trouvé.</p>
+          } @else {
+            <table mat-table [dataSource]="utilisateursFiltres()" class="full-width">
+
+              <!-- Nom -->
+              <ng-container matColumnDef="nom">
+                <th mat-header-cell *matHeaderCellDef>Nom</th>
+                <td mat-cell *matCellDef="let u" class="name-cell">{{ u.nom }}</td>
+              </ng-container>
+
+              <!-- Prénom -->
+              <ng-container matColumnDef="prenom">
+                <th mat-header-cell *matHeaderCellDef>Prénom</th>
+                <td mat-cell *matCellDef="let u">{{ u.prenom }}</td>
+              </ng-container>
+
+              <!-- Email -->
+              <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef>Email</th>
+                <td mat-cell *matCellDef="let u" class="email-cell">{{ u.email }}</td>
+              </ng-container>
+
+              <!-- Rôle -->
+              <ng-container matColumnDef="role">
+                <th mat-header-cell *matHeaderCellDef>Rôle</th>
+                <td mat-cell *matCellDef="let u">
+                  <span class="badge role-{{ u.role }}">{{ labelRole(u.role) }}</span>
+                </td>
+              </ng-container>
+
+              <!-- Actif -->
+              <ng-container matColumnDef="actif">
+                <th mat-header-cell *matHeaderCellDef>Statut</th>
+                <td mat-cell *matCellDef="let u">
+                  <span class="badge" [class.actif]="u.actif" [class.inactif]="!u.actif">
+                    {{ u.actif ? 'Actif' : 'Inactif' }}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- Actions -->
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Actions</th>
+                <td mat-cell *matCellDef="let u">
+                  <button mat-icon-button matTooltip="Voir" (click)="openView(u)">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  <button mat-icon-button color="primary" matTooltip="Modifier" (click)="openEdit(u)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" matTooltip="Supprimer" (click)="delete(u)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedCols"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedCols;"></tr>
+            </table>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+  </main>
+</div>
+
+<style>
+.layout      { display: flex; min-height: calc(100vh - 64px); }
+.content     { flex: 1; padding: 24px; background: #f5f5f5; }
+
+.page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 600; }
+.subtitle    { color: #666; margin: 4px 0 0; font-size: 14px; }
+
+.filter-card { margin-bottom: 16px; }
+.spinner-wrap { display: flex; justify-content: center; padding: 48px; }
+.empty-state  { text-align: center; color: #999; padding: 32px; }
+.full-width   { width: 100%; }
+
+.name-cell  { font-weight: 500; }
+.email-cell { color: #555; font-size: 13px; }
+
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; white-space: nowrap; display: inline-block; }
+.actif   { background: #e8f5e9; color: #2e7d32; }
+.inactif { background: #fce4ec; color: #c62828; }
+
+.role-ADMIN              { background: #fce4ec; color: #880e4f; }
+.role-ENSEIGNANT         { background: #e3f2fd; color: #0d47a1; }
+.role-ENSEIGNANT_ASSOCIE { background: #e8f5e9; color: #1b5e20; }
+.role-TUTEUR             { background: #fff3e0; color: #e65100; }
+.role-ETUDIANT           { background: #f3e5f5; color: #4a148c; }
+.role-APPUI_INSERTION    { background: #e0f7fa; color: #006064; }
+
+mat-card-title { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+</style>
